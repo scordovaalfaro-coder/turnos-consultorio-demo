@@ -6,6 +6,12 @@
 <title>Agenda dental · demostración de Bryan Córdova</title>
 <meta name="description" content="Demostración de un sistema de citas para consultorio dental, hecha por Bryan Córdova. Reserva, reprograma y confirma citas desde el celular o la computadora. Datos ficticios.">
 <link rel="canonical" href="https://scordovaalfaro-coder.github.io/turnos-consultorio-demo/">
+<meta property="og:title" content="Agenda dental · Reserva y reprograma una cita">
+<meta property="og:description" content="Prueba el flujo de paciente y recepción con datos ficticios. Desarrollado por Bryan Córdova.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://scordovaalfaro-coder.github.io/turnos-consultorio-demo/">
+<meta property="og:image" content="https://scordovaalfaro-coder.github.io/turnos-consultorio-demo/docs/agenda.jpg">
 <meta name="theme-color" content="#0f766e">
 <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -419,6 +425,10 @@ dialog[open]{animation:appear 170ms var(--ease-out)}
  .kpi span{font-size:11px}
  .kpi{padding-inline:1px}
 }
+/* La muestra del portafolio no debe capturar el foco de la página principal. */
+.showcase .app{filter:brightness(.73);pointer-events:none}
+.showcase #d-pat{position:fixed;inset:0;z-index:20;margin:auto}
+.showcase #d-pat .x{display:none}
 </style>
 </head>
 <body>
@@ -857,7 +867,15 @@ dialog[open]{animation:appear 170ms var(--ease-out)}
     }else if('clear' in data){clearFilters();renderView();$('search').focus()}
   });
   render();
-  if(location.hash==='#paciente')openPatient();
+  if(location.hash==='#paciente'){
+    if(window.self===window.top){
+      openPatient();
+    }else{
+      document.body.classList.add('showcase');
+      setup('p');
+      patient.setAttribute('open','');
+    }
+  }
   window.addEventListener('hashchange',()=>{if(location.hash==='#paciente'&&!document.querySelector('dialog[open]'))openPatient()});
   setInterval(()=>{
     if(!document.querySelector('dialog[open]') && !document.activeElement.closest('.grid'))render();
