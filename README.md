@@ -1,39 +1,29 @@
-# Agenda dental: demostración de un sistema de citas
+# Agenda dental · Sonrisa Lima
 
-Demostración de un sistema de citas para un consultorio dental pequeño. Funciona en el navegador, sin servidor y sin instalar nada.
+Una agenda para probar los dos lados de una reserva. El paciente elige un horario y recepción puede encontrar la cita, cambiarla de día o cancelarla.
 
-**Probar la demo:** https://scordovaalfaro-coder.github.io/turnos-consultorio-demo/
+**[Reservar como paciente](https://scordovaalfaro-coder.github.io/turnos-consultorio-demo/#paciente)** · **[Abrir recepción](https://scordovaalfaro-coder.github.io/turnos-consultorio-demo/)**
 
-> **Alcance:** es una demostración con datos ficticios. El consultorio «Sonrisa Lima», sus profesionales y sus pacientes no existen. No se guarda nada: al recargar la página vuelve al estado inicial.
+## Pruébala en un minuto
 
-![Agenda del día por profesional](docs/agenda.jpg)
+1. Abre la vista del paciente y elige un tratamiento, un día y una hora. Pulsa **Usar ejemplo** y luego **Reservar**.
+2. Pulsa **Ver en la agenda**. La vista de recepción se abre en el día y el profesional de la reserva.
+3. Abre la cita y pulsa **Reprogramar**. Cambia la hora y guarda. El turno anterior queda libre cuando se confirma el cambio.
+4. En **Lista**, busca el nombre de ejemplo o filtra por **Reservas web**. Abre la cita para cancelarla o usa **Reiniciar** para volver al estado inicial.
 
-## Qué se puede hacer
+Para probar las confirmaciones, selecciona mañana y abre una cita pendiente. Puedes copiar el recordatorio y confirmar la cita. La demo no envía mensajes.
 
-- **Ver la agenda del día por profesional:** una columna por cada uno, con un horario de 9:00 a 19:00, almuerzo y una línea que marca la hora actual de Lima.
-- **Distinguir cada cita por su estado:** confirmada, por confirmar, reservada por web, atendida o no asistió.
-- **Registrar una cita desde recepción**, con «Nueva cita» o tocando un hueco libre. El sistema solo ofrece horarios donde entra la duración del tratamiento.
-- **Reservar como paciente** desde una vista pensada para el celular: elige el tratamiento, el día y la hora, y la cita aparece al momento en la agenda de recepción.
-- **Confirmar las citas de mañana:** genera el recordatorio de WhatsApp listo para copiar y marca la cita como confirmada.
-- **Cancelar una cita:** el horario vuelve a quedar libre.
-- **Indicadores del día:** citas, confirmadas, por confirmar y huecos libres de 30 minutos o más. Todos se calculan a partir de las citas.
+## Decisiones de diseño
 
-## Qué no hace (todavía)
+- **Siete días en hora de Lima.** La vista de horario separa a los tres profesionales. En pantallas pequeñas se abre una lista con búsqueda por paciente, tratamiento, profesional u hora.
+- **Disponibilidad por duración.** Los seis tratamientos duran entre 30 y 90 minutos. Los horarios se calculan cada diez minutos dentro de los intervalos libres, entre las 9 y las 19 h, con una pausa de 13 a 14 h. Un bloque libre puede admitir varias horas de inicio.
+- **Una agenda compartida en la pestaña.** Paciente y recepción consultan la misma disponibilidad. Antes de guardar se verifica que el tratamiento quepa completo y que no se superponga con otra cita del profesional.
+- **Acciones reversibles antes de guardar.** Cerrar el formulario de reprogramación conserva el turno original. Cancelar una cita o reiniciar la demo requiere confirmación.
 
-- No envía mensajes de WhatsApp reales; solo prepara el texto.
-- No tiene base de datos, usuarios ni inicio de sesión.
-- No hay historia clínica ni pagos.
+## Ejecución y alcance
 
-Para un consultorio real, el siguiente paso es conectar esta interfaz a una API con base de datos (por ejemplo Node.js, Express y PostgreSQL, como en [Zona VIP Gym](https://github.com/scordovaalfaro-coder/zona-vip-gym-panel)) y al envío de mensajes.
+HTML, CSS y JavaScript sin dependencias de ejecución. La tipografía DM Sans se incluye en `fonts/` con licencia OFL. Desde la raíz del repositorio se puede ejecutar `python3 -m http.server 8000` y abrir [localhost](http://localhost:8000).
 
-## Tecnología
+El consultorio y los datos son ficticios. Usa nombres de ejemplo. Los cambios se mantienen en memoria y se borran al recargar. La demo no incluye cuentas, servidor de reservas, base de datos, pagos ni historias clínicas. Las reservas de distintas pestañas o dispositivos no se sincronizan.
 
-HTML, CSS y JavaScript sin frameworks, en un solo archivo. Tipografía DM Sans incluida en `fonts/` (licencia OFL). Funciona en computadora, tablet y celular.
-
-## Cómo se diseñó
-
-La interfaz sigue la guía de pantallas de aplicación de la skill de diseño *Taste* (estilo «accent ladder»): un solo color de marca en marcas pequeñas, tonos pálidos en las áreas y un código distinto para cada estado de cita. Antes de publicarla se revisó con su inspector a 1440, 768 y 390 px.
-
-## Autor
-
-Desarrollado por Bryan Córdova, con asistentes de IA como herramienta de desarrollo. [Portafolio](https://scordovaalfaro-coder.github.io/) · [LinkedIn](https://www.linkedin.com/in/bryan-cordova-dev/)
+Desarrollado por Bryan Córdova con apoyo de asistentes de IA. [Portafolio](https://scordovaalfaro-coder.github.io/) · [LinkedIn](https://www.linkedin.com/in/bryan-cordova-dev/)
