@@ -1,0 +1,12 @@
+{
+  "name": "turnos-consultorio-demo",
+  "private": true,
+  "type": "module",
+  "description": "Agenda dental de demostración: pruebas automáticas de la reserva y la recepción",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

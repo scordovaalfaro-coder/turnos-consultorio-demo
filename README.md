@@ -20,6 +20,16 @@ Para probar las confirmaciones, selecciona mañana y abre una cita pendiente. Pu
 - **Una agenda compartida en la pestaña.** Paciente y recepción consultan la misma disponibilidad. Antes de guardar se verifica que el tratamiento quepa completo y que no se superponga con otra cita del profesional.
 - **Acciones reversibles antes de guardar.** Cerrar el formulario de reprogramación conserva el turno original. Cancelar una cita o reiniciar la demo requiere confirmación.
 
+## Pruebas
+
+17 pruebas automáticas con Playwright recorren la reserva y la recepción en escritorio y en celular. Comprueban que los horarios respeten la duración de cada tratamiento, las citas existentes, el almuerzo, el cierre y las horas que ya pasaron. También verifican que una reserva aparezca en recepción y ocupe su horario, que reprogramar libere el turno anterior, que cancelar y reiniciar pidan confirmación y que a 360 y 390 px nada se salga de la pantalla. El reloj se fija en hora de Lima para que el resultado no dependa del día en que se ejecuten.
+
+```
+npm install
+npx playwright install chromium
+npm test
+```
+
 ## Ejecución y alcance
 
 HTML, CSS y JavaScript sin dependencias de ejecución. La tipografía DM Sans se incluye en `fonts/` con licencia OFL. Desde la raíz del repositorio se puede ejecutar `python3 -m http.server 8000` y abrir [localhost](http://localhost:8000).
