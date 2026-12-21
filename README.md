@@ -1,5 +1,7 @@
 # Agenda dental · Sonrisa Lima
 
+[![Pruebas](https://github.com/scordovaalfaro-coder/turnos-consultorio-demo/actions/workflows/pruebas.yml/badge.svg)](https://github.com/scordovaalfaro-coder/turnos-consultorio-demo/actions/workflows/pruebas.yml)
+
 Una agenda para probar los dos lados de una reserva. El paciente elige un horario y recepción puede encontrar la cita, cambiarla de día o cancelarla.
 
 **[Reservar como paciente](https://scordovaalfaro-coder.github.io/turnos-consultorio-demo/#paciente)** · **[Abrir recepción](https://scordovaalfaro-coder.github.io/turnos-consultorio-demo/)**
